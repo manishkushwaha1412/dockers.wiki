@@ -102,3 +102,40 @@ o	If you want to give image id then – docker commit {containerId} {imagename}
 -	**Docker Componse** -> docker-compose -f {filename, it must be yamil} up
 -	**Linux command** 
 * Control l – clear window 
+
+
+## Create Volume in Host and share with Container
+* Verify files in /home/ec2-user
+* Docker run -it  --name  hostcont -v /home/ec2-user:/{volumename} –privileged=true ubuntu  /bin/bash 
+* Above command will create share host volume with container
+
+## What is docker file 
+* Dockerfile is basically a file it contains some set of instruction. While write docker file nomenclature is import and it should be ‘Dockerfile’. Dockerfile helps to create docker images automatically 
+* Docker Component 
+1. FROM – for base image, this command must be on top of the dockerfile 
+1. RUN – to execute command, it will create a layer in image 
+1. MAINTAINER – Author/owner/description 
+1. COPY – copy file from local machine (docker vm) we need to provide source, destination (we cannot download file from internet and any remote repo ) 
+1. ADD – similar to copy but it provides feature to download files from internet, also we extract file at docker image side 
+1. EXPOSE – to expose port such as port 8080 for tomcat port 80 for nginx etc.
+1. WORKER – to set working directory for a container 
+1. CMD – execute commands but during container creation 
+1. ENTRYPOINT – similar to CDM but it has higher priority over CMD, first command will be executed by entry point only 
+1. ENV – environment variable 
+1. ARG – 
+
+## Docker Volume – How to share 
+* Volume is simple directory inside our container 
+* Firstly, we have declare this directory as volume and then share volume 
+* Even if we stop container, still we can access volume 
+* Volume will be created in one container 
+* You can declare a directory as a volume only while creating container 
+* You cannot create volume from existing container 
+* You can share one volume across any container 
+* YOU CAN CREATE VOLUME ONLY AT CREATING CONTAINER 
+* VOLUME will not be included when you update an image 
+* You can map volume in two ways 
+1. Container to container 
+1. Host to container 
+
+
