@@ -1,0 +1,104 @@
+## What is Docker 
+-	Docker was first released in March 2013, it is developed by Soloman hykes and Sebastian Pahl
+-	Its an open source software and available for enterprise support 
+-	Docker is an open source centralized platform design to create deploy and run application 
+-	Docker uses container on the host OS to run application. It allows application to use the same Linux kernel as a system on the host computer, rather than creating a whole virtual OS 
+-	We can install docker on any operation system, but docker engine run natively on Linux distribution 
+-	Docker written in go language 
+-	Docker is a tool that perform OS level virtualization, also known as Containerization
+-	Before docker man user faces, problem with the particular code run in one machine but not in another machine, docker solves that problem 
+-	Docker is set of platform as a service (PAAS), that uses OS level Virtualization whereas VMware uses hardware level virtualization 
+
+## Advantage of Docker 
+-	 No pre allocation of RAM 
+-	CI (continuous integration) efficiency – docker enables you to build a container image and use that image across every step of the deployment process 
+-	Less cost 
+-	It is light in weight 
+-	It can run on physical hardware / virtual hardware or on cloud 
+-	You can re-use the images 
+-	It took very less time to create container 
+
+## Disadvantage of Docker 
+-	Docker is not a good solution for application that required rich GUI 
+-	Difficult to manage large amount of container 
+-	Docker does not provide cross platform compatibility means if an application is designed to run in a docker container on window, then it can’t run in Linux  or vice-versa 
+-	Docker is suitable when the development OS and testing OS are same. If OS is different then we should use VM
+
+## Components of Docker 
+1.	### Docker Daemon (Docker Engine)
+o	Docker daemon runs on the host machine OS 
+o	It is responsible for running containers to manage docker services 
+o	Docker daemon can communicate with other daemon 
+2.	### Docker Client 
+o	Docker users can interact with docker daemon through a client (it’s nothing but CLI)
+o	Docker client uses command (CLI) and rest API to communicate with docker daemon 
+o	When a client runs any server command on the docker client terminal, the client terminal sends these docker command to the docker daemon 
+o	It is possible for docker client to communicate with more than one daemon 
+3.	### Docker Host
+o	Docker host is used to provide environment to execute and run applications. It contains the docker daemon, images, containers, network and storages
+4.	### Docker Hub/Registry 
+o	 Docker registry manages and store the docker images 
+o	There are two type of registries in the docker 
+	Public Registry – public registry is also called docker hub and any one can access that 
+	Private Registry – it is used to share imaged within enterprise ( a companies will take this type registry so that only its employee can use but not publicly)
+5.	### Docker Images
+o	Docker images are read only binary template used to create docker container 
+o	Single file with all dependencies and configurations required to run a program 
+o	Ways to create an images
+	Take image from docker hub 
+	Create image from docker file 
+	Create image from existing docker container 
+6.	### Docker Container 
+o	Container hold the entire package that is needed to run the application 
+o	In other words, we can say that the image is a template and the container is a copy of that template 
+o	Container is like a virtual machine 
+o	Images become container when they run to docker engine 
+
+
+## Docker Commands  
+-	**To see all images in local machine**  - docker images 
+-	**To find out images in docker hub**  - docker search jenkin (give name what you want to search )
+-	**To download images from docker hub to local machine** – docker pull jenkin (software name which you want to pull)
+-	**To give name to container** – docker run -it –name {name you want to give} {image name} /bin/bash   -> where -it (we can write -I and -t both )means interactive mode terminal 
+o	Run -> create + start 
+-	**To check service is started or not** – service docker status 
+-	**To start docker service** – service docker start 
+-	**To start container** – docker start {container Id }
+-	**To see docker bridge** - docker inspect bridge
+-	**To go inside container** – docker attach {container ID }
+-	**To see all container** – docker ps -a
+-	**To see running container** – docker ps     -> where ps is process status 
+-	**To stop container** – docker stop {containerId }
+-	**To delete container** – docker rm {containerID}
+-	**To check OS used by container** – cat /etc/os-release
+-	**Going inside container as also done with** – docker attach {containerId}
+-	**Stop all running container** – docker stop $(docker ps -a -q) -- $ is nothing but its creating in a loop to quit all container 
+-	**Delete all stop container** – docker rm $(docker ps -a -q)
+-	**Delete all images** – docker rmi -f $(docker images -q)
+-	**Check image file difference in baseimage and changedimage** – docker diff {containerId}
+o	**Moment you give above command and if any change then it might show as below** 
+	C /root
+	A /root/.bash-history
+	C /tmp
+	D /abc 
+	Where C-> Change, A- Amend or addition, D – deletion 
+-	**Create image of this container** – docker commit {containerId} 
+o	If you want to give image id then – docker commit {containerId} {imagename}
+-	**Create container from image** – docker run -it –name {conatinername} {imagename} /bin/bash
+-	**Create a volume from docker file** – VOLUME [“/myvolume”]
+-	**Get out from linux** – Esc :wq
+-	**Share volume from container to container** – 
+* Container1 {containername1} with Container2 (containername2)
+* Docker run -it –name containername1 myimage /bin/bash ---------- this will create first container 
+* Docker run -it –name containername2 –privileged = true –volumes-from containername1 ubuntu /bin/bash
+* Now after creating containername2 myvolume is visible whatever you do in one volume, can see from other volume 
+-	**By command create volume in container** – docker run -it –name container3 -v /volume2 ubuntu /bin/bash
+-	**Check total volume** – docker volume ls 
+-	**Docker volume create** – docker volume create <volumename>
+-	**Docker volume remove** – docker volume rm <volumename>
+-	**Docker volume remove all unused volume** – docker volume prune 
+-	**Check information about volume** – docker volume inspect <volumename>
+-	**Check information about container** – docker container inspect <containerId>
+-	**Docker Componse** -> docker-compose -f {filename, it must be yamil} up
+-	**Linux command** 
+* Control l – clear window 
