@@ -138,4 +138,49 @@ o	If you want to give image id then – docker commit {containerId} {imagename}
 1. Container to container 
 1. Host to container 
 
+## Benefit of Volume 
+-	Decoupling container from storage 
+-	Share volume among different containers 
+-	Attach volume to container 
+-	On deleting container volume does not delete 
 
+## Docker Port Expose 
+* Docker uses logical ports which start from 0 – 65535 
+* Docker run -td –name {containername} -p port1:port2 ubuntu  -------- where -td is ( t - terminal  and d – daemon ) -p is publish and port1 is hub port and port2 is container port  and here we are using run which will create and run container …… in this command we are just saying to create and run but don’t go inside container 
+* Difference b/w attach and docker exec
+1. Docker execute create a new process in the containers env and create a new pid (process id ) and ppid (parent processId) 
+1. While docker attached standard input output of the main process inside the container to corresponding standard input/output error of current terminal 
+1. Docker exec is specifically for running new things in a already started container 
+* Difference between expose and publish 
+> Basically you have 3 options 
+> Neither specify expose or -p 
+> Only specify expose 
+> Specify expose and -p 
+* If you specify neither expose not -p, the service in the container will only be accisble inside container 
+* If you expose a port, the service inside container will not be accessible from outside of docker, but inside other docker container. This is good for inter docker container communication 
+* If you expose and -p a port, the service in the container is accessible from anywhere, even outside docker 
+* If you do -p but do not expose, docker implicit expose. This is because we have open a port to the public means it will be accessible for container also
+
+
+## Docker Images with Docker Hub 
+-	Create image in you local machine and push image to docker or create image from container and push the same to docker. 
+-	Create account in docker hub
+-	Once container is running then create image with command – docker commit {containerId} {image}
+-	Now once you have created image and docker login account then login to the same through console as 
+-	Login to docker hum in console – docker login --- this will ask username and password please provide as you created 
+-	Now give a tag to your images – docker tag {imageId} dockerId/{imagename which you want to push say image2}
+-	Push image to docker – docker push dockerId/image2
+-	Now you can see images in docker hub 
+-	Pull docker image – docker pull dockerId/image2
+-	Run it in your local – docker run -it –name myname dockerid/image2 /bin/bash
+
+
+## One Sample Project 
+---------------------------------
+Create image, then create container through image, list images, list container 
+create docker image 
+-	Create ‘Dockerfile’ and write whatever images you want to write and then hit below command (sample Dockerfile is attached, make sure that this file should not have any extension)
+-	docker image build -t {app name} {Location where dockerfile is} like docker image build -t myapp D:\Manish\DockerTest
+-	image would have created with myapp you can check with docker images 
+-	Now create container from docker - docker run -it –name {conatinername} {imagename} /bin/bash
+-	Deploy myapp in container docker run --name myapp --net -p port1:port2 -d myapp where port1 is daemon port and port2 is container port 
