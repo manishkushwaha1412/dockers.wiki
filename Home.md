@@ -184,3 +184,43 @@ create docker image
 -	image would have created with myapp you can check with docker images 
 -	Now create container from docker - docker run -it –name {conatinername} {imagename} /bin/bash
 -	Deploy myapp in container docker run --name myapp --net -p port1:port2 -d myapp where port1 is daemon port and port2 is container port 
+
+## RUN Spring Boot application on docker
+There is one application Eurodigital uploaded to this repository (Spring boot application), under this project there is one Dockerfile which have configuration to run spring boot application on docker
+![image](https://user-images.githubusercontent.com/62668735/154980503-e2802715-e434-4004-8f94-39b667fbf762.png)
+
+this is docker file
+`FROM openjdk:8-jdk-alpine`
+`VOLUME /tmp`
+`ADD target/eurodigital-0.0.1-SNAPSHOT.jar app.jar`
+`ENTRYPOINT ["java","-jar","/app.jar"] `
+
+![image](https://user-images.githubusercontent.com/62668735/154981155-6e162ede-3bfd-442f-a38d-a9ed4266731a.png)
+
+![image](https://user-images.githubusercontent.com/62668735/154981183-99277f01-bdda-4a10-ae48-2f8cb8c7db24.png)
+
+
+### Step by Step to Create and Run Any Application 
+Run ADMpricing in docker 
+1. Create a Docker file - Dockerfile -------- make sure that it should not have any extension 
+2. update docker file with below information 
+FROM tomcat:8-jdk8-adoptopenjdk-openj9
+ADD ADMPricing.war /usr/local/tomcat/webapps/
+CMD ["catalina.sh", "run"]
+EXPOSE "8080"
+3. open power sell and make sure docker is running in window
+4. create a folder and keep war file and docker file in it
+5. run docker file as ---------- docker build -t admpricing .
+where admpricing will be image and it should be in small char.
+6. it will download all details given under dockerfile and image will be ready --- we can check image as 
+docker images
+7. Once image is created we need to run image as below 
+docker run -d -p 8088:8080 admpricing 
+we are actually mapping 8080 given in dockerfile to 8088 hence application will be accessible with 8088 port
+above command will start tomcat and need url as below 
+localhost:8088/ADMPricing/
+
+Docker Compose Command 
+Docker-compose -f {docker compose .yml file} up
+
+
