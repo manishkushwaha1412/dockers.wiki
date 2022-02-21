@@ -37,22 +37,22 @@ o	It is possible for docker client to communicate with more than one daemon
 3.	### Docker Host
 o	Docker host is used to provide environment to execute and run applications. It contains the docker daemon, images, containers, network and storages
 4.	### Docker Hub/Registry 
-o	 Docker registry manages and store the docker images 
-o	There are two type of registries in the docker 
-	Public Registry – public registry is also called docker hub and any one can access that 
-	Private Registry – it is used to share imaged within enterprise ( a companies will take this type registry so that only its employee can use but not publicly)
+* Docker registry manages and store the docker images 
+* There are two type of registries in the docker 
+1. Public Registry – public registry is also called docker hub and any one can access that 
+1. Private Registry – it is used to share imaged within enterprise ( a companies will take this type registry so that only its employee can use but not publicly)
 5.	### Docker Images
-o	Docker images are read only binary template used to create docker container 
-o	Single file with all dependencies and configurations required to run a program 
-o	Ways to create an images
-	Take image from docker hub 
-	Create image from docker file 
-	Create image from existing docker container 
+* Docker images are read only binary template used to create docker container 
+* Single file with all dependencies and configurations required to run a program 
+* Ways to create an images
+1. Take image from docker hub 
+1. Create image from docker file 
+1. Create image from existing docker container 
 6.	### Docker Container 
-o	Container hold the entire package that is needed to run the application 
-o	In other words, we can say that the image is a template and the container is a copy of that template 
-o	Container is like a virtual machine 
-o	Images become container when they run to docker engine 
+1. Container hold the entire package that is needed to run the application 
+1. In other words, we can say that the image is a template and the container is a copy of that template 
+1. Container is like a virtual machine 
+1. Images become container when they run to docker engine 
 
 
 ## Docker Commands  
@@ -77,11 +77,11 @@ o	Run -> create + start
 -	**Delete all images** – docker rmi -f $(docker images -q)
 -	**Check image file difference in baseimage and changedimage** – docker diff {containerId}
 o	**Moment you give above command and if any change then it might show as below** 
-	C /root
-	A /root/.bash-history
-	C /tmp
-	D /abc 
-	Where C-> Change, A- Amend or addition, D – deletion 
+1. C /root
+1. A /root/.bash-history
+1. C /tmp
+1. D /abc 
+1. Where C-> Change, A- Amend or addition, D – deletion 
 -	**Create image of this container** – docker commit {containerId} 
 o	If you want to give image id then – docker commit {containerId} {imagename}
 -	**Create container from image** – docker run -it –name {conatinername} {imagename} /bin/bash
